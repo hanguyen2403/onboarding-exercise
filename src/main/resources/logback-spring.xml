@@ -1,0 +1,59 @@
+<!--<?xml version="1.0" encoding="UTF-8"?>-->
+<!--<configuration debug="true" scan="true">-->
+
+<!--  &lt;!&ndash; Hiển thị lỗi parse ra console &ndash;&gt;-->
+<!--  <appender class="ch.qos.logback.core.rolling.RollingFileAppender" name="AUDIT-FILE">-->
+<!--    <encoder>-->
+<!--      <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>-->
+<!--    </encoder>-->
+<!--    <file>${LOG_PATH}/audit.log</file>-->
+<!--    <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">-->
+<!--      <fileNamePattern>${LOG_PATH}/audit.%d{yyyy-MM-dd}.log</fileNamePattern>-->
+<!--      <maxHistory>30</maxHistory>-->
+<!--    </rollingPolicy>-->
+<!--  </appender>-->
+
+<!--  &lt;!&ndash; Include chuẩn của Spring Boot: defaults trước, rồi console &ndash;&gt;-->
+<!--  <include resource="org/springframework/boot/logging/logback/console-appender.xml"/>-->
+<!--  <include resource="org/springframework/boot/logging/logback/defaults.xml"/>-->
+
+<!--  &lt;!&ndash; Đường dẫn log trong container; thay bằng ./logs nếu chạy local &ndash;&gt;-->
+<!--  <logger additivity="false" level="DEBUG" name="org.nkha.exercise1.customeAnnotation.aspect">-->
+<!--    &lt;!&ndash;    <appender-ref ref="CONSOLE"/>&ndash;&gt;-->
+<!--    <appender-ref ref="AUDIT-FILE"/>-->
+<!--  </logger>-->
+
+<!--  <property name="LOG_PATH" value="/app/logs"/>-->
+
+<!--  &lt;!&ndash; Bắt toàn bộ log của package aspect &ndash;&gt;-->
+<!--  <root level="INFO">-->
+<!--    <appender-ref ref="CONSOLE"/>-->
+<!--    <appender-ref ref="AUDIT-FILE"/>-->
+<!--  </root>-->
+
+<!--  &lt;!&ndash; Root để đảm bảo luôn ghi ra file &ndash;&gt;-->
+<!--  <statusListener class="ch.qos.logback.core.status.OnConsoleStatusListener"/>-->
+<!--</configuration>-->
+<configuration>
+  <appender class="ch.qos.logback.core.rolling.RollingFileAppender" name="AUDIT-FILE">
+    <encoder>
+      <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+    </encoder>
+    <file>logs/audit.log</file>
+    <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+      <fileNamePattern>logs/audit.%d{yyyy-MM-dd}.log</fileNamePattern>
+      <maxHistory>30</maxHistory>
+    </rollingPolicy>
+  </appender>
+  <include resource="org/springframework/boot/logging/logback/console-appender.xml"/>
+
+  <include resource="org/springframework/boot/logging/logback/defaults.xml"/>
+
+  <logger additivity="false" level="INFO" name="org.nkha.exercise1.customeAnnotation.aspect">
+    <appender-ref ref="AUDIT-FILE"/>
+  </logger>
+
+  <root level="INFO">
+    <appender-ref ref="CONSOLE"/>
+  </root>
+</configuration>

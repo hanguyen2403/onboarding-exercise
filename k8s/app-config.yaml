@@ -1,0 +1,33 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: exercise1
+data:
+  application.properties: |
+    spring.application.name=exercise1
+    server.port=8090
+    spring.datasource.url=jdbc:postgresql://postgres-service:5432/mydb
+    spring.datasource.username=admin
+    spring.datasource.password=123QWEasd
+    spring.datasource.driver-class-name=org.postgresql.Driver
+    spring.datasource.hikari.connection-timeout=60000
+    spring.datasource.hikari.maximum-pool-size=5
+    spring.jpa.hibernate.ddl-auto=create-drop
+    spring.jpa.show-sql=true
+    spring.jpa.properties.hibernate.format_sql=true
+    spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
+    spring.kafka.bootstrap-servers=kafka-service:9093
+    spring.liquibase.enabled=false
+    logging.level.org.hibernate.SQL=DEBUG
+    logging.level.org.springframework.kafka=INFO
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: app-secrets
+  namespace: exercise1
+type: Opaque
+data:
+  database-password: MTIzUVdFYXNk  # 123QWEasd
+  database-username: YWRtaW4=      # admin

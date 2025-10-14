@@ -1,0 +1,29 @@
+# Audit log initialized at 2025-10-14T10:46:01.469665103
+timestamp=2025-10-14 10:46:23, eventType=CREATE, description=Create a new person, status=SUCCESS
+timestamp=2025-10-14 10:47:39, eventType=TEST, description=Test audit functionality, status=SUCCESS
+timestamp=2025-10-14 10:47:55, eventType=CREATE, description=Create a new person, status=SUCCESS
+timestamp=2025-10-14 10:48:17, eventType=TEST, description=Test audit functionality, status=SUCCESS
+timestamp=2025-10-14 10:50:40, eventType=GET, description=Get all persons, status=SUCCESS
+# Audit log initialized at 2025-10-14T10:59:31.932685812
+timestamp=2025-10-14 10:59:58, eventType=CREATE, description=Create a new person, status=STARTED
+timestamp=2025-10-14 10:59:58, eventType=CREATE, description=Create a new person, status=SUCCESS
+timestamp=2025-10-14 11:01:39, eventType=GET, description=Get all persons, status=STARTED
+timestamp=2025-10-14 11:01:39, eventType=GET, description=Get all persons, status=SUCCESS
+# Audit log initialized at 2025-10-14T11:08:02.624600979
+timestamp=2025-10-14 11:08:18, eventType=GET, description=Get all persons, status=STARTED
+timestamp=2025-10-14 11:08:18, eventType=GET, description=Get all persons, status=SUCCESS
+timestamp=2025-10-14 11:08:22, eventType=CREATE, description=Create a new person, status=STARTED
+timestamp=2025-10-14 11:08:22, eventType=CREATE, description=Create a new person, status=SUCCESS
+# Audit log initialized at 2025-10-14T11:09:09.370926524
+timestamp=2025-10-14 11:09:41, eventType=GET, description=Get person by tax number, status=STARTED
+timestamp=2025-10-14 11:09:41, eventType=GET, description=Get person by tax number, status=ERROR, exception=Person not found with tax ID: 123456789
+timestamp=2025-10-14 11:10:14, eventType=GET, description=Get person by tax number, status=STARTED
+timestamp=2025-10-14 11:10:14, eventType=GET, description=Get person by tax number, status=ERROR, exception=Person not found with tax ID: 23456789
+timestamp=2025-10-14 11:10:43, eventType=GET, description=Get all persons, status=STARTED
+timestamp=2025-10-14 11:10:43, eventType=GET, description=Get all persons, status=SUCCESS
+timestamp=2025-10-14 11:10:46, eventType=CREATE, description=Create a new person, status=STARTED
+timestamp=2025-10-14 11:10:46, eventType=CREATE, description=Create a new person, status=SUCCESS
+timestamp=2025-10-14 11:10:50, eventType=GET, description=Get all persons, status=STARTED
+timestamp=2025-10-14 11:10:50, eventType=GET, description=Get all persons, status=SUCCESS
+timestamp=2025-10-14 11:11:04, eventType=GET, description=Get person by tax number, status=STARTED
+timestamp=2025-10-14 11:11:04, eventType=GET, description=Get person by tax number, status=SUCCESS

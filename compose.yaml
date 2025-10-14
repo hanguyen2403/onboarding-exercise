@@ -1,0 +1,92 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8090:8090"
+    networks:
+      - s-network
+    environment:
+      - LOGGING_CONFIG=classpath:logback-spring.xml
+    volumes:
+      - ./logs:/app/logs
+  postgres:
+    #    image: 'postgres:latest'
+    image: postgres:13.22-alpine3.21
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: 123QWEasd
+      POSTGRES_DB: mydb
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U admin -d mydb" ]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks:
+      - s-network
+
+  kafka:
+    image: wurstmeister/kafka
+    environment:
+      KAFKA_ADVERTISED_LISTENER: INSIDE://kafka:9093
+      KAFKA_LISTENER_SECURITY_PROTOCOL: PLAINTEXT
+      KAFKA_LISTENER_NAME_INTERNAL: INSIDE
+      KAFKA_LISTENER_PORT_INTERNAL: 9093
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_LISTENERS: PLAINTEXT://:9093
+      KAFKA_LISTENER_NAMES: INSIDE
+      KAFKA_LISTENER_TYPE: internal
+      #    KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9093
+      #    KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9093
+      #    KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      #    KAFKA_AUTO_CREATE_TOPICS_ENABLE: 'true'
+      #    KAFKA_DELETE_TOPIC_ENABLE: 'true'
+      #      KAFKA_CREATE_TOPICS: "person-events:1:1,person-events-batch:1:1,person-events-individual-retry:1:1,manual-batch-topic:3:1"
+      KAFKA_CREATE_TOPICS: "person-events:1:1"
+    ports:
+      - "9093:9093"
+    volumes:
+      - kafka_data:/kafka/data
+    networks:
+      - s-network
+
+  zookeeper:
+    image: wurstmeister/zookeeper
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+    ports:
+      - "2181:2181"
+    networks:
+      - s-network
+
+#  liquibase:
+#    image: liquibase/liquibase:latest
+#    command:
+#      - --url=jdbc:postgresql://postgres:5432/mydb
+#      - --username=admin
+#      - --password=123QWEasd
+#      - --changeLogFile=/liquibase/changelog/db/changelog/changelog.xml
+#      - update
+#    environment:
+#      LIQUIBASE_URL: jdbc:postgresql://postgres:5432/mydb
+#      LIQUIBASE_USERNAME: admin
+#      LIQUIBASE_PASSWORD: 123QWEasd
+#    volumes:
+#      - ./src/main/resources:/liquibase/changelog:ro
+#    depends_on:
+#      postgres:
+#        condition: service_healthy
+#    restart: "no"
+#    networks:
+#      - s-network
+
+networks:
+  s-network:
+    driver: bridge
+volumes:
+  postgres_data:
+  kafka_data:

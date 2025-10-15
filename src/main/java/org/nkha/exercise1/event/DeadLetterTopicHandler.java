@@ -1,8 +1,6 @@
 package org.nkha.exercise1.event;
 
 import lombok.extern.slf4j.Slf4j;
-import org.nkha.exercise1.event.Person.PersonEvent;
-import org.nkha.exercise1.event.Person.PersonEventRetry;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.kafka.support.KafkaHeaders;
 import org.springframework.messaging.handler.annotation.Header;
@@ -27,7 +25,7 @@ public class DeadLetterTopicHandler {
 
     // Individual retry DLT
     @KafkaListener(topics = "person-events-individual-dlt", groupId = "person-individual-dlt-group")
-    public void handlePersonEventIndividualDlt(@Payload PersonEventRetry retryEvent,
+    public void handlePersonEventIndividualDlt(@Payload PersonRetryEvent retryEvent,
             @Header(KafkaHeaders.RECEIVED_TOPIC) String topic) {
 
         log.error("🚨 [DLT-INDIVIDUAL] PersonEventRetry sent to DLT after {} retries: eventType={}, topic={}, final error={}",

@@ -1,0 +1,114 @@
+# spring-app-clean.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: spring-app-config
+  namespace: exercise1
+data:
+  LOGGING_CONFIG: "classpath:logback-spring.xml"
+  SPRING_DATASOURCE_URL: "jdbc:postgresql://postgres-service:5432/mydb"
+  SPRING_KAFKA_BOOTSTRAP_SERVERS: "kafka-service:9093"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: spring-app-secret
+  namespace: exercise1
+type: Opaque
+data:
+  SPRING_DATASOURCE_USERNAME: YWRtaW4=  # admin
+  SPRING_DATASOURCE_PASSWORD: MTIzUVdFYXNk  # 123QWEasd
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: spring-boot-app
+  namespace: exercise1
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: spring-boot-app
+  template:
+    metadata:
+      labels:
+        app: spring-boot-app
+    spec:
+      initContainers:
+        - name: wait-for-postgres
+          image: postgres:13.22-alpine3.21
+          command:
+            - sh
+            - -c
+            - |
+              echo "Waiting for PostgreSQL..."
+              until pg_isready -h postgres-service -p 5432 -U admin -d mydb; do
+                echo "PostgreSQL is unavailable - sleeping"
+                sleep 3
+              done
+              echo "PostgreSQL is ready!"
+      containers:
+        - name: app
+          image: hanguyen2403/exercise1:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8090
+          env:
+            - name: LOGGING_CONFIG
+              valueFrom:
+                configMapKeyRef:
+                  name: spring-app-config
+                  key: LOGGING_CONFIG
+            - name: SPRING_DATASOURCE_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: spring-app-config
+                  key: SPRING_DATASOURCE_URL
+            - name: SPRING_DATASOURCE_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: spring-app-secret
+                  key: SPRING_DATASOURCE_USERNAME
+            - name: SPRING_DATASOURCE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: spring-app-secret
+                  key: SPRING_DATASOURCE_PASSWORD
+            - name: SPRING_KAFKA_BOOTSTRAP_SERVERS
+              valueFrom:
+                configMapKeyRef:
+                  name: spring-app-config
+                  key: SPRING_KAFKA_BOOTSTRAP_SERVERS
+            - name: SPRING_JPA_HIBERNATE_DDL_AUTO
+              value: "update"
+            - name: SPRING_PROFILES_ACTIVE
+              value: "prod"
+          volumeMounts:
+            - name: app-logs
+              mountPath: /app/logs
+          resources:
+            requests:
+              memory: "512Mi"
+              cpu: "250m"
+            limits:
+              memory: "1Gi"
+              cpu: "500m"
+      volumes:
+        - name: app-logs
+          persistentVolumeClaim:
+            claimName: app-logs-pvc  # Sử dụng PVC đã có
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: spring-boot-service
+  namespace: exercise1
+spec:
+  type: NodePort
+  selector:
+    app: spring-boot-app
+  ports:
+    - port: 8090
+      targetPort: 8090
+      nodePort: 32000
+      protocol: TCP

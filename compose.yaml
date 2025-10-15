@@ -48,6 +48,7 @@ services:
       KAFKA_CREATE_TOPICS: "person-events:1:1"
     ports:
       - "9093:9093"
+      - "29092:29092"
     volumes:
       - kafka_data:/kafka/data
     networks:

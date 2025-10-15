@@ -8,6 +8,22 @@
         <artifactId>spring-boot-maven-plugin</artifactId>
         <groupId>org.springframework.boot</groupId>
       </plugin>
+      <plugin>
+        <artifactId>jib-maven-plugin</artifactId>
+        <configuration>
+          <container>
+            <mainClass>org.nkha.exercise1.Exercise1Application</mainClass>
+          </container>
+          <!--          <from>-->
+          <!--            <image>eclipse-temurin:21.0.8_9-jre-alpine</image>-->
+          <!--          </from>-->
+          <to>
+            <image>hanguyen2403/exercise1-app:latest</image>
+          </to>
+        </configuration>
+        <groupId>com.google.cloud.tools</groupId>
+        <version>3.4.6</version>
+      </plugin>
     </plugins>
   </build>
   <dependencies>
@@ -52,12 +68,12 @@
       <optional>true</optional>
       <scope>runtime</scope>
     </dependency>
-    <dependency>
-      <artifactId>spring-boot-docker-compose</artifactId>
-      <groupId>org.springframework.boot</groupId>
-      <optional>true</optional>
-      <scope>runtime</scope>
-    </dependency>
+    <!--    <dependency>-->
+    <!--      <artifactId>spring-boot-docker-compose</artifactId>-->
+    <!--      <groupId>org.springframework.boot</groupId>-->
+    <!--      <optional>true</optional>-->
+    <!--      <scope>runtime</scope>-->
+    <!--    </dependency>-->
     <dependency>
       <artifactId>postgresql</artifactId>
       <groupId>org.postgresql</groupId>

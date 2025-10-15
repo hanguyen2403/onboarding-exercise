@@ -1,0 +1,8 @@
+# configmap.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: exercise1
+data:
+  LOGGING_CONFIG: "classpath:logback-spring.xml"

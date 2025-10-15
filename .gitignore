@@ -1,0 +1,28 @@
+# Thư mục build của Maven hoặc Gradle
+/target/
+/build/
+
+# File cấu hình của IDE
+.idea/
+/*.iml
+/.project
+/.classpath
+
+# Các file log
+*.log
+
+# Các file cấu hình môi trường
+.env
+
+# Thư mục của Spring Boot chứa dependencies
+/.mvn/
+/mvnw
+/mvnw.cmd
+
+# Các file tạm thời của hệ điều hành
+.DS_Store
+Thumbs.db
+
+# File Jar của Spring Boot nếu có
+*.jar
+
